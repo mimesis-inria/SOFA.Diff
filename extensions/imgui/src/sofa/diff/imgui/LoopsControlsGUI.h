@@ -21,7 +21,7 @@
 ******************************************************************************/
 #pragma once
 
-#include <sofa/diff/config.h>
+#include <sofa/diff/imgui/config.h>
 #include <sofa/diff/DifferentiableAnimationLoop.h>
 #include <sofa/diff/optimizers/OptimizationLoop.h>
 
@@ -37,7 +37,7 @@ namespace sofadiff
 /**
  * @brief Example custom GUI module for testing the injection system.
  */
-class SOFA_SOFADIFF_API LoopsControlsGUI : public BaseAdditionalGUI
+class SOFA_SOFADIFF_IMGUI_API LoopsControlsGUI : public BaseAdditionalGUI
 {
 public:
     LoopsControlsGUI(): m_recording(false) {}

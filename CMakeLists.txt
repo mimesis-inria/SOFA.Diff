@@ -66,13 +66,6 @@ set(SOURCE_FILES
         ${SOFA_DIFF_SRC_DIR}/mappings/MeanSquaredErrorMapping.cpp
 )
 
-option(SOFA_DIFF_BUILD_GUI_COMPONENTS "build ImGui dependent code" OFF)
-if (SOFA_DIFF_BUILD_GUI_COMPONENTS)
-    find_package(SofaImGui REQUIRED)
-    list(APPEND HEADER_FILES ${SOFA_DIFF_SRC_DIR}/imgui/LoopsControlsGUI.h)
-    list(APPEND SOURCE_FILES ${SOFA_DIFF_SRC_DIR}/imgui/LoopsControlsGUI.cpp)
-endif ()
-
 set(README_FILES
         README.md
 )
@@ -88,9 +81,6 @@ find_package(SofaPython3 QUIET)
 if(SofaPython3_FOUND)
     add_subdirectory(src/sofa/diff/bindings/)
 endif()
-if (SOFA_DIFF_BUILD_GUI_COMPONENTS)
-    target_link_libraries(${PROJECT_NAME} SofaImGui)
-endif ()
 
 # Create package Config, Version & Target files.
 # Deploy the headers, resources, scenes & examples.
@@ -104,3 +94,7 @@ sofa_create_package_with_targets(
         INCLUDE_INSTALL_DIR ${PROJECT_NAME}
         RELOCATABLE "plugins"
 )
+
+# Extensions
+## GUI (requires SofaImGui)
+sofa_add_subdirectory(plugin extensions/imgui SOFA.Diff.imgui)

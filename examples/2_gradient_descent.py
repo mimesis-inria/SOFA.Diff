@@ -72,6 +72,7 @@ def createScene(root):
     # We use "GradientDescentOptimizationLoop", a simple gradient descent algorithm
     # We provide the parameter(s) to be optimized, here the stiffness parameter defined below
     # In the ImGUI interface, we can display the "Loops Controls" window to interact with the optimizer
+    # (it requires to load the plugin SOFA.Diff.imgui, e.g. with "runSofa -l SOFA.Diff.imgui")
     # =================================================================================================================
 
     # ======================================= 2. Use differentiable simulation ========================================
