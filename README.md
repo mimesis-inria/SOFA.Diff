@@ -6,6 +6,17 @@ Plugin for differentiable physics in SOFA.
 
 Cf installation of SOFA plugins.
 
+### Extensions
+
+The GUI and the Python bindings are separate modules, located in the `extensions` folder:
+
+| Module | CMake option | Default | Requires | Description |
+|---|---|---|---|---|
+| `SOFA.Diff.imgui` | `PLUGIN_SOFA_DIFF_IMGUI` | `OFF` | SofaImGui | "Loops Controls" window, to interact with the optimizers and the simulation loops |
+| `SOFA.Diff.Python3` | `PLUGIN_SOFA_DIFF_PYTHON3` | `ON` if SofaPython3 is found | SofaPython3 | Python module `sofadiff` (`import sofadiff`) |
+
+`SOFA.Diff.imgui` is a SOFA plugin that must be loaded for the window to be available, e.g. `runSofa -l SOFA.Diff.imgui scene.py`.
+
 ## Features
 
 Supports:
