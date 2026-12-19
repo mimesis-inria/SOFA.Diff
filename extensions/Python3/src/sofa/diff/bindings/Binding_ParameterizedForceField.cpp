@@ -94,6 +94,7 @@ const BaseParameter * ParameterizedForceField_Trampoline<T>::getParameter(const 
         return static_cast<BaseParameter*>(parameter);
     }
 
+    return defaultValue;
 }
 
 template<class T>

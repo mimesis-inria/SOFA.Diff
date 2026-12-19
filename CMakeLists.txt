@@ -66,13 +66,6 @@ set(SOURCE_FILES
         ${SOFA_DIFF_SRC_DIR}/mappings/MeanSquaredErrorMapping.cpp
 )
 
-option(SOFA_DIFF_BUILD_GUI_COMPONENTS "build ImGui dependent code" OFF)
-if (SOFA_DIFF_BUILD_GUI_COMPONENTS)
-    find_package(SofaImGui REQUIRED)
-    list(APPEND HEADER_FILES ${SOFA_DIFF_SRC_DIR}/imgui/LoopsControlsGUI.h)
-    list(APPEND SOURCE_FILES ${SOFA_DIFF_SRC_DIR}/imgui/LoopsControlsGUI.cpp)
-endif ()
-
 set(README_FILES
         README.md
 )
@@ -83,14 +76,6 @@ add_library(${PROJECT_NAME} SHARED ${HEADER_FILES_TO_MOC} ${MOCCED_HEADER_FILES}
 
 # Link the plugin library to its dependency(ies).
 target_link_libraries(${PROJECT_NAME} Sofa.Framework Sofa.Component.Controller Sofa.Component.Mapping Sofa.Component.SolidMechanics.Spring Sofa.Component.SolidMechanics.FEM.Elastic)
-
-find_package(SofaPython3 QUIET)
-if(SofaPython3_FOUND)
-    add_subdirectory(src/sofa/diff/bindings/)
-endif()
-if (SOFA_DIFF_BUILD_GUI_COMPONENTS)
-    target_link_libraries(${PROJECT_NAME} SofaImGui)
-endif ()
 
 # Create package Config, Version & Target files.
 # Deploy the headers, resources, scenes & examples.
@@ -104,3 +89,12 @@ sofa_create_package_with_targets(
         INCLUDE_INSTALL_DIR ${PROJECT_NAME}
         RELOCATABLE "plugins"
 )
+
+# Extensions
+## GUI (requires SofaImGui)
+sofa_add_subdirectory(plugin extensions/imgui SOFA.Diff.imgui)
+## Python bindings: enabled by default if SofaPython3 is available
+find_package(SofaPython3 QUIET)
+if(SofaPython3_FOUND)
+    sofa_add_subdirectory(plugin extensions/Python3 SOFA.Diff.Python3 ON)
+endif()
